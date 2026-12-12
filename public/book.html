@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a bus | EcoMove</title>
+<meta name="description" content="Book a safe, comfortable EcoMove bus from Abuja. See the fare first, choose your seat, get your ticket instantly.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--band:#0F2B25;--accent:#E8A33D;--ink:#0F2B25;--mut:#4A5E56;--line:#D5DFDA;--bg:#F3F7F5;--ok:#1B7F4B;--bad:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:#fff;padding:10px 14px;border-radius:8px;z-index:99}.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{background:var(--band);color:#fff}
+.bar{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.05em;text-decoration:none;display:flex;gap:8px;align-items:center}.logo i{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.bar nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:15px;text-transform:uppercase;letter-spacing:.08em}
+.trust{background:#0A201B;color:#D7E6DF;font-size:15px}.trust ul{max-width:1100px;margin:auto;padding:10px 20px;list-style:none;display:flex;gap:10px 28px;flex-wrap:wrap}
+.trust li:before{content:"✔ ";color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:24px 20px 60px}
+h1{font:400 clamp(34px,6vw,56px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 6px}
+h2{font:400 28px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:60ch}
+.steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 18px;flex-wrap:wrap}
+.steps li{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:15px;color:var(--mut)}
+.steps li[aria-current=step]{background:var(--band);color:#fff;border-color:var(--band)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #8CA097;border-radius:10px;background:#fff;color:var(--ink)}
+.err{color:var(--bad);font-size:14px;min-height:1.2em;margin:4px 0 0}
+button,.btn{font:600 16px Archivo,sans-serif;min-height:48px;padding:0 26px;border-radius:999px;border:2px solid var(--band);background:var(--band);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.alt,.btn.alt{background:#fff;color:var(--band)}button:hover,.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--band)}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.trip{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.trip b{font-size:22px}.price{font:400 30px Anton,sans-serif}.small{font-size:15px;color:var(--mut)}
+.seats{display:grid;grid-template-columns:repeat(5,52px);gap:8px;margin:10px 0;justify-content:start}
+.seat{min-height:52px;padding:0;border-radius:10px;background:#fff;color:var(--ink);border:2px solid #8CA097}.seat[aria-pressed=true]{background:var(--ok);color:#fff;border-color:var(--ok)}.seat:disabled{background:#DDE3E0;text-decoration:line-through}
+.aisle{width:52px}
+.legend span{margin-right:16px;font-size:15px}
+.sum{background:var(--bg);border-radius:12px;padding:14px;margin:14px 0}
+.pay label{font-weight:500;display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px}
+.pay input,.chk input{width:22px;min-height:22px;margin-top:2px}
+.ticket{border:2px dashed var(--band);border-radius:16px;padding:20px;background:#fff}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.ticket dt{color:var(--mut)}.ticket dd{margin:0;font-weight:600}
+.ref{font:400 34px Anton,sans-serif;letter-spacing:.06em;color:var(--ok)}
+footer{background:var(--band);color:#CFE0D8;padding:28px 20px;font-size:15px}footer .in{max-width:1100px;margin:auto;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}footer a{color:#fff}
+[hidden]{display:none!important}
+/* cookie banner */
+#ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:760px;margin:auto;background:#fff;border:2px solid var(--band);border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#ck p{margin:0 0 12px;font-size:16px}#ck .opts{margin:10px 0}#ck .opts label{font-weight:500;display:flex;gap:10px;align-items:center}#ck .opts input{width:22px;min-height:22px}
+/* departure scene */
+#bye{position:fixed;inset:0;z-index:80;background:#0b1f1a;color:#fff;overflow:hidden}
+
+#bye .msg{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 18px);text-align:center;padding:0 18px;pointer-events:none}
+#bye .msg>*{opacity:0;animation:up 1.2s forwards}
+#bye h2{font-size:clamp(34px,7vw,64px);color:#fff;margin:0 0 8px}#bye p{font-size:clamp(17px,2.6vw,24px);max-width:34ch;margin:0 auto 8px;text-shadow:0 2px 10px #000}
+#bye .msg>:nth-child(1){animation-delay:.1s}#bye .msg>:nth-child(2){animation-delay:.35s}#bye .msg>:nth-child(3){animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#bye .acts{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:up 1s .9s forwards}
+#bye .speed{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);font:400 26px Anton,sans-serif;letter-spacing:.06em;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){#bye .msg>*,#bye .acts{animation-duration:.01s;animation-delay:0s}}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,#1d5a45 0%,#0F2B25 55%,#0A201B 100%);color:#fff;border-radius:24px;padding:clamp(24px,5vw,56px);margin-bottom:22px}
+.hero h1{font-size:clamp(40px,8vw,84px);line-height:.95;margin:6px 0 14px}.hero h1 span{color:var(--accent)}
+.eyebrow{margin:0;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:#BFD6CC}
+.hero .lead{color:#D7E6DF;font-size:clamp(18px,2.4vw,22px);max-width:52ch}
+.hero .btn.alt,.hero button.alt{background:transparent;color:#fff;border-color:#fff}.hero .btn.alt:hover,.hero button.alt:hover{background:var(--accent);color:var(--band);border-color:var(--accent)}
+.roadsvg{display:block;width:100%;height:auto;margin-top:26px;border-radius:14px}
+.dash{stroke-dasharray:34 26;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-60}}
+.bus{animation:bob 1.1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.cloud{animation:drift 40s linear infinite}@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(900px)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 24px;padding:0;list-style:none}
+.stats li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:16px}.stats b{display:block;font:400 26px Anton,sans-serif;text-transform:uppercase}
+.sec{margin:34px 0}.sec h2{font-size:clamp(28px,4vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rt{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:18px;min-height:0;height:auto;align-items:flex-start;transition:transform .2s,box-shadow .2s}
+.rt:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(15,43,37,.15);background:#fff;border-color:var(--accent);color:var(--ink)}
+.rt b{font-size:20px}.rt .price{font-size:26px;color:var(--ok)}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.info h3{margin:0 0 6px;font-size:20px}.info p{margin:0;color:var(--mut);font-size:16px}
+.info .n{font:400 40px Anton,sans-serif;color:var(--accent);line-height:1}
+.dark{background:var(--band);color:#fff;border-radius:24px;padding:clamp(22px,4vw,44px)}.dark p{color:#D7E6DF}.dark h2{color:#fff}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 18px}summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:48px}details[open] summary{color:var(--ok)}details p{margin:0 0 16px;color:var(--mut)}
+.chip{display:inline-block;font-size:13px;background:#E4EFE9;border-radius:999px;padding:2px 10px;margin:6px 6px 0 0}
+.load{margin-top:16px;padding:14px;background:var(--bg);border-radius:12px}.load .tr{height:8px;background:#CBD8D1;border-radius:9px;position:relative;overflow:hidden}.load .tr i{position:absolute;top:0;bottom:0;width:30%;background:var(--accent);border-radius:9px;animation:go 1s ease-in-out infinite}@keyframes go{from{left:-30%}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.dash,.bus,.cloud,.load .tr i{animation:none}}
+
+#bye{background:linear-gradient(#2b6f93,#8CC4DD)}
+.scene{position:absolute;inset:0}.ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:#2f8f4e}
+.road{position:absolute;left:0;right:0;bottom:12%;height:90px;background:#2a2d2e;background-image:repeating-linear-gradient(90deg,#f2f2f2 0 40px,transparent 40px 90px);background-size:90px 5px;background-repeat:repeat-x;background-position:0 50%}
+.mbus{position:absolute;bottom:calc(12% + 14px);left:50%;width:210px;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to booking</a>
+<header><div class="bar"><a class="logo" href="index.html"><i></i>EcoMove</a><nav aria-label="Main"><a href="index.html">Home</a><a href="#help">Help</a></nav></div></header>
+<div class="trust"><ul><li>Licensed and insured coaches</li><li>Trained, verified drivers</li><li>Fare shown before you pay</li><li>Your details are never sold</li><li>Free changes up to 2 hours before departure</li></ul></div>
+
+<main id="main">
+<section class="hero" aria-labelledby="ttl">
+<p class="eyebrow">Abuja · Nasarawa · Masaka · Mararaba · Nationwide</p>
+<h1 id="ttl">Your seat is waiting.<br><span>Let us get you moving.</span></h1>
+<p class="lead">Comfortable coaches, drivers who know the road, and a price you see before you commit. Book in about a minute, then travel with people who care that you arrive safe.</p>
+<div class="row"><a class="btn" href="#s1">Plan my trip</a></div>
+</section>
+<ul class="stats"><li><b>18 seats</b>Air-conditioned Toyota Coasters</li><li><b>Seat belts</b>Every seat, every trip</li><li><b>Fare first</b>See the price before you pay</li><li><b>24/7 help</b>Real people on WhatsApp</li></ul>
+<ol class="steps" id="steps" aria-label="Booking steps"><li>1. Trip</li><li>2. Choose bus</li><li>3. Seat and details</li><li>4. Pay and confirm</li></ol>
+<p class="sr" id="live" aria-live="polite"></p>
+<section id="s1" class="card" aria-labelledby="h1a">
+<h2 id="h1a">Where are you going?</h2>
+<form id="f1" novalidate>
+<div class="grid">
+<div><label for="from">From</label><select id="from"></select></div>
+<div><label for="to">To</label><select id="to"></select></div>
+<div><label for="date">Date</label><input type="date" id="date"></div>
+<div><label for="pax">Passengers</label><select id="pax"></select></div>
+<div><label for="kind">Trip type</label><select id="kind"><option value="seat">Individual seats</option><option value="charter">Group charter (whole coach)</option></select></div>
+</div>
+<p class="err" id="e1" role="alert"></p>
+<div class="row"><button type="submit" id="sbtn">Search buses</button></div>
+<div class="load" id="load" role="status" hidden><div class="tr"><i></i></div><p class="small" style="margin:8px 0 0">Finding the best buses for your trip…</p></div>
+</form>
+</section>
+
+<section id="s2" class="card" hidden aria-labelledby="h2a"><h2 id="h2a">Available buses</h2><div id="trips"></div><div class="row"><button class="alt" data-back="s1" type="button">Change trip</button></div></section>
+
+<section id="s3" class="card" hidden aria-labelledby="h3a">
+<h2 id="h3a">Seat and passenger details</h2>
+<div id="seatbox"><p class="small legend"><span>☐ Free</span><span>■ Yours</span><span>✖ Taken</span></p><div class="seats" id="seats" role="group" aria-label="Choose your seats"></div></div>
+<form id="f3" novalidate>
+<div class="grid">
+<div><label for="nm">Full name</label><input id="nm" autocomplete="name" readonly><p class="err" id="enm"></p></div>
+<div><label for="ph">Phone (WhatsApp)</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" required><p class="err" id="eph"></p></div>
+<div><label for="em">Email</label><input id="em" type="email" autocomplete="email" readonly><p class="err" id="eem"></p></div>
+<div><label for="nk">Next of kin phone</label><input id="nk" type="tel" inputmode="tel"><p class="err" id="enk"></p></div>
+</div>
+<div class="row"><button type="submit">Continue to payment</button><button class="alt" data-back="s2" type="button">Back</button></div>
+</form>
+</section>
+
+<section id="s4" class="card" hidden aria-labelledby="h4a">
+<h2 id="h4a">Review and confirm</h2>
+<div class="sum" id="sum"></div>
+<fieldset class="pay" style="border:0;padding:0;margin:0"><legend class="sr">Payment method</legend>
+<label><input type="radio" name="pm" value="Pay at the park" checked><span><b>Pay at the park</b><br><span class="small">Reserve now, pay cash or transfer before boarding. Please arrive 30 minutes early.</span></span></label>
+<label><input type="radio" name="pm" value="Bank transfer"><span><b>Bank transfer</b><br><span class="small">Contact EcoMove support for transfer details after confirming your booking.</span></span></label>
+</fieldset>
+<div class="chk"><label style="font-weight:500;display:flex;gap:10px"><input type="checkbox" id="tc"><span>I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>, including the safety rules (seat belts on, no dangerous items).</span></label><p class="err" id="etc" role="alert"></p></div>
+<div class="row"><button id="pay" type="button">Confirm booking</button><button class="alt" data-back="s3" type="button">Back</button></div>
+</section>
+
+<section id="s5" class="card" hidden aria-labelledby="h5a">
+<h2 id="h5a">You are booked</h2>
+<div class="ticket"><p class="small" style="margin:0">Booking reference</p><div class="ref" id="ref"></div><dl id="tk"></dl>
+<p class="small">Keep this reference and show it at the park. A booking confirmation will be sent to your email.</p></div>
+<div class="row"><button type="button" onclick="window.print()" class="alt">Print ticket</button><a class="btn alt" href="book.html">Book another trip</a></div>
+</section>
+
+<section class="sec" id="routes-sec"><h2>Popular routes from Abuja</h2><p class="lead">Tap a route and we will search it for you. Prices shown are per seat.</p><div class="cards" id="routes"></div></section>
+<section class="sec"><h2>How it works</h2><div class="cards">
+<div class="info"><div class="n">1</div><h3>Search</h3><p>Choose where you are going and when. The fare appears straight away.</p></div>
+<div class="info"><div class="n">2</div><h3>Pick your seat</h3><p>See the coach layout and choose exactly where you want to sit.</p></div>
+<div class="info"><div class="n">3</div><h3>Get your ticket</h3><p>A booking reference is created instantly, ready to show at the park.</p></div>
+<div class="info"><div class="n">4</div><h3>Travel happy</h3><p>Arrive 30 minutes early, buckle up, and leave the road to us.</p></div></div></section>
+<section class="sec dark"><h2>Our promise on every trip</h2><div class="cards" style="margin-top:16px">
+<div><h3>Safety first</h3><p>Seat belts on every seat, regular vehicle checks, and drivers who are briefed and vetted.</p></div>
+<div><h3>Comfort you can feel</h3><p>Air-conditioned coaches with space for your bags and room to relax.</p></div>
+<div><h3>Honest pricing</h3><p>The fare you see is the fare you pay. No surprise charges at the park.</p></div>
+<div><h3>Care for your data</h3><p>Your details are used for your trip only and are never sold.</p></div></div></section>
+<section class="sec"><h2>Travelling as a group?</h2><div class="info"><h3>Charter a whole coach</h3><p>Weddings, schools, churches, company outings. Choose "Group charter" in the search form above for 8 or more people, and we will confirm pickup, drop-off and the final price with you on WhatsApp.</p></div></section>
+<section class="sec"><h2>Good to know</h2>
+<details><summary>How early should I arrive?</summary><p>Please be at the park 30 minutes before departure so boarding and luggage loading are calm and on time.</p></details>
+<details><summary>Can I change or cancel my trip?</summary><p>You can change your trip free up to 2 hours before departure. Message us on WhatsApp with your booking reference.</p></details>
+<details><summary>How much luggage can I bring?</summary><p>Standard bags go in the boot. For anything unusually large, tell us when you book so we can make room.</p></details>
+<details><summary>How do I pay?</summary><p>Reserve now and pay at the park, or choose bank transfer and contact EcoMove support for transfer details.</p></details>
+<details><summary>Do children need a ticket?</summary><p>Yes, every traveller needs a seat and a seat belt. Children must travel with an adult.</p></details>
+</section>
+<section class="card" id="help"><h2>Need help?</h2><p>WhatsApp <a href="https://wa.me/2348069735937">0806 973 5937</a> or email <a href="mailto:sundayagonsi55@gmail.com">sundayagonsi55@gmail.com</a>.</p>
+<p id="terms" class="small"><b>Terms.</b> Tickets can be changed free up to 2 hours before departure. Refunds follow the cancellation policy shown at the park. Passengers must carry a valid ID. EcoMove may substitute an equal or better coach.</p>
+<p id="privacy" class="small"><b>Privacy.</b> We use your name and phone only to run your trip and contact you about it. We never sell your data. Contact us any time to have it deleted.</p></section>
+</main>
+<footer><div class="in"><div><b>EcoMove</b><br>Abuja, Nigeria. Safe, comfortable bus travel.</div><div><a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#" id="ckopen">Cookie settings</a></div></div></footer>
+
+<div id="ck" role="region" aria-label="Cookie notice" hidden>
+<p><b>We use cookies.</b> Essential cookies keep your booking working. With your OK we also use optional ones to measure how the site is used and improve it. You can change this any time in Cookie settings.</p>
+<div class="opts"><label><input type="checkbox" checked disabled> Essential (always on)</label><label><input type="checkbox" id="ckan"> Analytics (optional)</label></div>
+<div class="row" style="margin:0"><button id="ckall" type="button">Accept all</button><button id="ckess" type="button" class="alt">Essential only</button><button id="cksave" type="button" class="alt">Save my choice</button></div>
+</div>
+
+<div id="bye" hidden role="dialog" aria-modal="true" aria-label="Booking complete">
+<div class="scene" id="scene" aria-hidden="true"><div class="ground"></div><div class="road"></div>
+<svg class="mbus" viewBox="0 0 200 80"><rect width="190" height="58" rx="10" fill="#f7f9f7"/><rect y="38" width="190" height="8" fill="#1d7a46"/><g fill="#16262b"><rect x="12" y="10" width="26" height="20" rx="3"/><rect x="44" y="10" width="26" height="20" rx="3"/><rect x="76" y="10" width="26" height="20" rx="3"/><rect x="108" y="10" width="26" height="20" rx="3"/><rect x="146" y="8" width="34" height="24" rx="4"/></g><circle cx="46" cy="60" r="13" fill="#111"/><circle cx="148" cy="60" r="13" fill="#111"/></svg></div>
+<div class="msg"><h2 id="byeh">Safe journey!</h2><p id="byep">Thank you for travelling with EcoMove.</p><p>Please arrive 30 minutes before departure and keep your ticket reference ready for boarding.</p></div>
+<div class="acts"><button id="byeok" type="button">See my ticket</button></div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* ---- EDIT HERE: sample fares in naira. Replace with your real prices. ---- */
+var HUB='Abuja', FARES={'Nasarawa':1500,'Masaka':900,'Mararaba':800,'Karu':700,'Lagos':28000,'Port Harcourt':20000,'Enugu':15000,'Kano':12000,'Kaduna':8000,'Jos':9000};
+var TIMES=['06:00','08:30','11:00','14:00','17:30'], SEATS=18, CHARTER_X=12;
+var places=[HUB].concat(Object.keys(FARES)), st={}, occupiedByTime={}, identityLoaded=false;
+function naira(n){return '₦'+n.toLocaleString('en-NG')}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]})}
+function fare(a,b){if(a===b)return 0;if(a===HUB)return FARES[b]||0;if(b===HUB)return FARES[a]||0;return 0}
+['from','to'].forEach(function(id){$(id).innerHTML=places.map(function(p){return '<option>'+p+'</option>'}).join('')});
+$('to').selectedIndex=1;
+$('pax').innerHTML=[1,2,3,4,5,6,7,8,9,10,12,14,18].map(function(n){return '<option>'+n+'</option>'}).join('');
+var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('date').min=d.toISOString().slice(0,10);$('date').value=$('date').min;
+var q=new URLSearchParams(location.search);if(q.get('type')==='charter'){$('kind').value='charter';$('pax').value='14'}
+function live(m){$('live').textContent=m}
+var steps=[].slice.call($('steps').children);
+function show(n){['s1','s2','s3','s4','s5'].forEach(function(s,i){$(s).hidden=(i+1!==n)});steps.forEach(function(li,i){i+1===Math.min(n,4)?li.setAttribute('aria-current','step'):li.removeAttribute('aria-current')});var h=$('s'+n).querySelector('h2');h.tabIndex=-1;h.focus();window.scrollTo(0,0)}
+document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){var n=+b.dataset.back.slice(1);show(n)}});
+/* step 1 */
+var busy=false;
+function search(){if(busy)return;var a=$('from').value,b=$('to').value,err='';
+ if(!identityLoaded)err='Please sign in with a verified account before booking.';
+ else if(a===b)err='Pick two different places.';else if(!fare(a,b))err='We run routes to or from '+HUB+'. Choose '+HUB+' as the start or the end.';
+ else if(!$('date').value||$('date').value<$('date').min)err='Choose today or a later date.';
+ $('e1').textContent=err;if(err){$('from').focus();return}
+ st={from:a,to:b,date:$('date').value,pax:+$('pax').value,charter:$('kind').value==='charter',unit:fare(a,b)};
+ if(st.charter&&st.pax<8){$('e1').textContent='Group charter is for 8 or more people.';return}
+ busy=true;$('load').hidden=false;$('sbtn').disabled=true;live('Searching for buses');
+ setTimeout(function(){busy=false;$('load').hidden=true;$('sbtn').disabled=false;renderTrips().then(function(loaded){if(loaded){show(2);live('Showing buses from '+a+' to '+b)}})},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1300)}
+$('f1').onsubmit=function(e){e.preventDefault();search()};$('sbtn').onclick=function(e){e.preventDefault();search()};
+$('routes').innerHTML=Object.keys(FARES).slice(0,8).map(function(k){return '<button type="button" class="rt" data-k="'+k+'"><span class="small">'+HUB+' →</span><b>'+k+'</b><span class="price">'+naira(FARES[k])+'</span><span class="small">per seat · tap to search</span></button>'}).join('');
+[].forEach.call($('routes').querySelectorAll('.rt'),function(b){b.onclick=function(){$('kind').value='seat';$('from').value=HUB;$('to').value=b.dataset.k;$('s1').scrollIntoView({behavior:'smooth'});search()}});
+
+function taken(t){return occupiedByTime[t]||[]}
+function renderTrips(){
+ $('trips').textContent='Checking seat availability…';
+ var params=new URLSearchParams({from:st.from,to:st.to,date:st.date});
+ return fetch('/api/bookings/occupied?'+params.toString()).then(function(response){if(!response.ok)throw new Error('Seat availability could not be loaded. Please try again.');return response.json()}).then(function(data){
+ occupiedByTime=data.occupied;
+ var total=st.charter?st.unit*CHARTER_X:st.unit*st.pax;
+ $('trips').innerHTML='<p class="small">'+st.from+' → '+st.to+' · '+st.date+' · '+(st.charter?'Whole coach (up to '+SEATS+' seats)':st.pax+' passenger(s)')+'</p>'+TIMES.map(function(t){var free=SEATS-new Set(taken(t)).size;var ok=st.charter?free===SEATS:free>=st.pax;
+ return '<div class="trip"><div><b>'+t+'</b> <span class="small">Toyota Coaster, air-conditioned, seat belts</span><br><span class="chip">Air-con</span><span class="chip">Seat belts</span><span class="chip">Luggage space</span><span class="chip">Free changes</span><br><span class="small">'+(ok?free+' seats left':'Not enough seats')+'</span></div><div><div class="price">'+naira(total)+'</div><button data-t="'+t+'" '+(ok?'':'disabled')+' type="button">Select</button></div></div>'}).join('')+(st.charter?'<p class="small">Charter price is an estimate. We confirm the final figure with you on WhatsApp before any payment.</p>':'');
+ [].forEach.call($('trips').querySelectorAll('[data-t]'),function(b){b.onclick=function(){st.time=b.dataset.t;st.sel=[];renderSeats();show(3)}})
+ return true
+ }).catch(function(error){$('trips').textContent=error.message;live(error.message);return false})
+}
+function renderSeats(){var tk=taken(st.time);$('seatbox').hidden=st.charter;if(st.charter)return;var h='';
+ for(var i=1;i<=SEATS;i++){h+='<button type="button" class="seat" data-n="'+i+'" aria-pressed="false" aria-label="Seat '+i+(tk.indexOf(i)>-1?', taken':'')+'" '+(tk.indexOf(i)>-1?'disabled':'')+'>'+i+'</button>';if(i%2===0&&i%4!==0&&false)h+=''}
+ $('seats').innerHTML=h;$('seats').style.gridTemplateColumns='repeat(6,52px)';
+ [].forEach.call($('seats').querySelectorAll('.seat'),function(b){b.onclick=function(){var n=+b.dataset.n,i=st.sel.indexOf(n);
+  if(i>-1){st.sel.splice(i,1);b.setAttribute('aria-pressed','false')}else if(st.sel.length<st.pax){st.sel.push(n);b.setAttribute('aria-pressed','true')}else live('You already picked '+st.pax+' seat(s). Tap a chosen seat to change it.')}})}
+/* step 3 */
+$('f3').onsubmit=function(e){e.preventDefault();var ok=true;
+ function chk(id,e,test,msg){var v=$(id).value.trim();$(e).textContent=test(v)?'':msg;if(!test(v)){ok=false;return false}return true}
+ var ph=function(v){return /^(\+?234|0)[789]\d{9}$/.test(v.replace(/[\s-]/g,''))};
+ chk('nm','enm',function(v){return v.length>=3&&v.indexOf(' ')>0},'Enter your first and last name.');
+ chk('ph','eph',ph,'Enter a Nigerian phone number, e.g. 08069735937.');
+ chk('em','eem',function(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)},'Enter a valid email address.');
+ chk('nk','enk',ph,'Enter a phone number for your next of kin.');
+ if(!st.charter&&st.sel.length!==st.pax){ok=false;live('Please choose '+st.pax+' seat(s).');alert('Please choose '+st.pax+' seat(s) first.')}
+ if(!ok){var bad=document.querySelector('#f3 .err:not(:empty)');if(bad)bad.previousElementSibling.focus();return}
+ st.name=$('nm').value.trim();st.phone=$('ph').value.trim();st.email=$('em').value.trim();
+ st.total=st.charter?st.unit*CHARTER_X:st.unit*st.pax;
+ $('sum').innerHTML='<b>'+st.from+' → '+st.to+'</b><br>'+st.date+' at '+st.time+'<br>'+(st.charter?'Whole coach for '+st.pax+' people':'Seats '+st.sel.sort(function(a,b){return a-b}).join(', '))+'<br>Passenger: '+escapeHtml(st.name)+'<br><b style="font-size:22px">Total: '+naira(st.total)+'</b>';
+ show(4)};
+ /* step 4 */
+ $('pay').onclick=async function(){if(!$('tc').checked){$('etc').textContent='Please accept the Terms and Privacy Policy to continue.';$('tc').focus();return}$('etc').textContent='';
+  var button=$('pay');button.disabled=true;button.textContent='Saving booking…';
+  try{
+   st.method=document.querySelector('input[name=pm]:checked').value;
+   var response=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    from:st.from,to:st.to,date:st.date,time:st.time,pax:st.pax,charter:st.charter,seats:st.sel,
+    passengerPhone:$('ph').value.trim(),nextOfKinPhone:$('nk').value.trim(),paymentMethod:st.method
+   })});
+   var result=await response.json();
+   if(!response.ok)throw new Error(result.error||'Your booking could not be saved.');
+   st.ref=result.reference;
+   $('ref').textContent=st.ref;
+ $('tk').innerHTML=[['Passenger',st.name],['Route',st.from+' → '+st.to],['Departs',st.date+' at '+st.time],['Seats',st.charter?'Whole coach':st.sel.join(', ')],['Total',naira(st.total)],['Payment',st.method]].map(function(x){return '<dt>'+x[0]+'</dt><dd></dd>'}).join('');
+ [].forEach.call($('tk').querySelectorAll('dd'),function(dd,i){dd.textContent=[st.name,st.from+' → '+st.to,st.date+' at '+st.time,st.charter?'Whole coach':st.sel.join(', '),naira(st.total),st.method][i]});
+   show(5);leave();
+   if(!result.emailSent)alert('Your booking is saved, but the confirmation email could not be delivered. Please contact EcoMove support with your reference.')
+  }catch(error){alert(error.message)}finally{button.disabled=false;button.textContent='Confirm booking'}
+ };
+$('byeok').onclick=function(){$('bye').hidden=true;if(!$('s5').hidden)$('s5').querySelector('h2').focus()};
+function leave(){
+ $('byeh').textContent='Safe journey, '+(st.name?st.name.split(' ')[0]:'traveller')+'!';$('byep').textContent='Thank you for choosing EcoMove.'+(st.ref?' Ref '+st.ref+'.':'');
+ $('bye').hidden=false;
+ $('byeok').focus()}
+/* ---- cookies ---- */
+function ck(v){try{localStorage.setItem('ecomove_cookies',v)}catch(e){}$('ck').hidden=true}
+var cs;try{cs=localStorage.getItem('ecomove_cookies')}catch(e){}
+if(!cs)$('ck').hidden=false;else $('ckan').checked=cs==='all';
+$('ckall').onclick=function(){ck('all')};$('ckess').onclick=function(){ck('essential')};$('cksave').onclick=function(){ck($('ckan').checked?'all':'essential')};
+$('ckopen').onclick=function(e){e.preventDefault();$('ck').hidden=false;$('ckall').focus()};
+show(1);$('steps').children[0].setAttribute('aria-current','step');window.scrollTo(0,0);
+ $('sbtn').disabled=true;
+ fetch('/api/auth/me').then(function(response){
+  if(!response.ok)throw new Error('Please create or sign in to an account before booking.');
+  return response.json()
+ }).then(function(data){
+  st.name=data.user.name;st.phone=data.user.phone;st.email=data.user.email;
+  $('nm').value=st.name;$('ph').value=st.phone;$('em').value=st.email;
+  identityLoaded=true;$('sbtn').disabled=false
+ }).catch(function(error){$('e1').textContent=error.message;$('sbtn').disabled=true});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create your EcoMove account to book comfortable bus travel.">
+<title>Create your EcoMove account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--band:#0F2B25;--accent:#E8A33D;--ink:#0F2B25;--mut:#4A5E56;--line:#D5DFDA;--bg:#F3F7F5;--bad:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:400 17px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{background:var(--band);color:#fff}
+.bar{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.05em;text-decoration:none;display:flex;gap:8px;align-items:center}.logo i{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+main{max-width:1100px;margin:auto;padding:clamp(28px,6vw,64px) 20px}
+.wrap{max-width:560px;margin:0 auto}
+h1{font:400 clamp(36px,7vw,56px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,32px)}
+.grid{display:grid;gap:14px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #8CA097;border-radius:10px;background:#fff;color:var(--ink)}
+button,.button{font:600 16px Archivo,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--band);background:var(--band);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.button:hover{background:var(--accent);border-color:var(--accent);color:var(--band)}
+button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.plain{border:0;background:transparent;color:var(--band);text-decoration:underline;padding:4px 0;min-height:40px}
+.plain:hover{background:transparent;color:var(--mut);border:0}
+.message{min-height:1.5em;margin:12px 0 0;color:var(--mut)}
+.message.error{color:var(--bad)}
+.small{font-size:14px;color:var(--mut)}
+.account{margin-top:16px}
+[hidden]{display:none!important}
+footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="index.html"><i aria-hidden="true"></i>EcoMove</a><a href="services.html">Our services</a></div></header>
+<main><div class="wrap">
+<h1 id="page-title">Create your account</h1>
+<p class="lead">Create an EcoMove account to book your trip. You can sign in before verifying your email; we will send you a verification link.</p>
+<section class="card" id="auth-card" aria-labelledby="page-title">
+  <form id="register-form" class="grid">
+    <div><label for="register-name">Full name</label><input id="register-name" name="name" autocomplete="name" required minlength="3" maxlength="120"></div>
+    <div><label for="register-email">Email</label><input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+    <div><label for="register-phone">Phone (WhatsApp)</label><input id="register-phone" name="phone" type="tel" autocomplete="tel" placeholder="0806 000 0000" required></div>
+    <div><label for="register-password">Password</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" required><p class="small">At least 12 characters with a letter and a number.</p></div>
+    <div class="row"><button id="register-submit" type="submit">Create account</button><button class="plain" id="show-login" type="button">Already registered? Sign in</button></div>
+  </form>
+  <form id="login-form" class="grid" hidden>
+    <div><label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+    <div><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+    <div class="row"><button id="login-submit" type="submit">Sign in</button><button class="plain" id="show-register" type="button">Create an account</button></div>
+  </form>
+  <button class="plain" id="resend-verification" type="button" hidden>Resend verification email</button>
+  <p class="message" id="auth-message" role="status" aria-live="polite"></p>
+  <div class="account" id="signed-in" hidden>
+    <p id="welcome"></p>
+    <p class="small" id="account-note">Your EcoMove account and bookings are managed by EcoMove.</p>
+    <div class="row"><a class="button" href="book.html">Book a trip</a><a class="button" href="services.html">Our services</a><button class="plain" id="logout" type="button">Sign out</button></div>
+  </div>
+</section>
+</div></main>
+<footer>EcoMove · Abuja, Nigeria. Safe, comfortable bus travel.</footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var message=$('auth-message');
+function showMessage(text,error){message.textContent=text;message.classList.toggle('error',Boolean(error))}
+function busy(button,value){button.disabled=value}
+async function post(url,body){
+ var response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ var data=await response.json();
+ if(!response.ok){var error=new Error(data.error||'The request could not be completed.');error.status=response.status;throw error}
+ return data
+}
+function setResendEmail(email){
+ var value=(email||'').trim();
+ $('resend-verification').dataset.email=value;
+ $('resend-verification').hidden=!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
+}
+function setSignedIn(user){
+ if(user.role==='admin'){location.replace('/admin');return}
+ $('register-form').hidden=true;$('login-form').hidden=true;$('signed-in').hidden=false;
+ $('resend-verification').dataset.email=user.email;
+ $('resend-verification').hidden=Boolean(user.emailVerified);
+ $('page-title').textContent='Your EcoMove account';
+ $('welcome').textContent='Signed in as '+user.name+' ('+user.email+').';
+ $('account-note').textContent=user.emailVerified?'Your EcoMove account and bookings are managed by EcoMove.':'Verify your email to book trips and view your bookings.';
+ showMessage(user.emailVerified?'You are signed in.':'You are signed in, but your email is not verified yet.')
+}
+$('show-login').onclick=function(){$('register-form').hidden=true;$('login-form').hidden=false;$('page-title').textContent='Sign in to EcoMove';showMessage('')};
+$('show-register').onclick=function(){$('login-form').hidden=true;$('register-form').hidden=false;$('page-title').textContent='Create your account';showMessage('')};
+$('register-form').onsubmit=async function(event){
+ event.preventDefault();var button=$('register-submit'),email=$('register-email').value.trim();busy(button,true);showMessage('Creating your account…');
+ try{
+  var result=await post('/api/auth/register',{name:$('register-name').value.trim(),email:email,phone:$('register-phone').value.trim(),password:$('register-password').value});
+  $('register-password').value='';setResendEmail(email);showMessage(result.message)
+ }catch(error){if(error.status===503)setResendEmail(email);showMessage(error.message,true)}
+ finally{busy(button,false)}
+};
+$('login-form').onsubmit=async function(event){
+ event.preventDefault();var button=$('login-submit'),email=$('login-email').value.trim();busy(button,true);showMessage('Signing in…');
+ try{
+  var result=await post('/api/auth/login',{email:email,password:$('login-password').value});
+  $('login-password').value='';setSignedIn(result.user)
+ }catch(error){if(error.status===403)setResendEmail(email);showMessage(error.message,true)}
+ finally{busy(button,false)}
+};
+$('resend-verification').onclick=async function(){
+ var button=$('resend-verification'),email=button.dataset.email||$('login-email').value.trim();busy(button,true);showMessage('Sending verification email…');
+ try{var result=await post('/api/auth/resend-verification',{email:email});showMessage(result.message)}
+ catch(error){showMessage(error.message,true)}
+ finally{busy(button,false)}
+};
+$('logout').onclick=async function(){
+ try{await post('/api/auth/logout',{});location.reload()}
+ catch(error){showMessage(error.message,true)}
+};
+async function verifyEmail(token){
+ try{
+  var result=await post('/api/auth/verify-email',{token:token});
+  history.replaceState(null,'',location.pathname);
+  $('register-form').hidden=true;$('login-form').hidden=false;$('page-title').textContent='Sign in to EcoMove';
+  $('login-email').focus();showMessage(result.message)
+ }catch(error){showMessage(error.message,true)}
+}
+var token=new URLSearchParams(location.search).get('token');
+if(token)verifyEmail(token);
+else fetch('/api/auth/me').then(function(response){
+ if(response.status===401)return null;
+ if(!response.ok)throw new Error('Account status could not be loaded.');
+ return response.json()
+}).then(function(data){if(data&&data.user)setSignedIn(data.user)}).catch(function(error){
+ showMessage(error.message,true)
+});
+})();
+</script>
+</body>
+</html>
